@@ -5,19 +5,24 @@ sys.stdin.reconfigure(encoding="utf-8")
 sys.stdout.reconfigure(encoding="utf-8")
 
 
+WATER_PER_KG = 30
+ML_PER_LITER = 1000
+
+
 user_name = input("Приветствую! Как вас зовут? ")
 user_age = int(input("Сколько вам лет? "))
 
 
-user_weight = float(input("Укажите ваш вес в килограммах. "))
-user_height = float(input("Укажите ваш рост в метрах, используя точку: 1.75 "))
+try:
+    user_weight = float(input("Укажите ваш вес в килограммах. "))
+    user_height = float(input("Укажите ваш рост в метрах, используя точку: 1.75 "))
+except ValueError:
+    print("Ошибка! Введите корректные числа (используйте точку как разделитель).")
+
 
 # Расчет индекса массы тела
 bmi = round((user_weight / (user_height**2)), 1)
 
-
-WATER_PER_KG = 30
-ML_PER_LITER = 1000
 
 water_needed = round(((user_weight * WATER_PER_KG) / ML_PER_LITER), 1)
 
